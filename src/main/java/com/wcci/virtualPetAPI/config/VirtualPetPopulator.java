@@ -3,6 +3,8 @@ package com.wcci.virtualPetAPI.config;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import com.wcci.virtualPetAPI.entity.VirtualPet;
+import com.wcci.virtualPetAPI.repository.VirtualPetRepository;
 
 @Component
 public class VirtualPetPopulator implements CommandLineRunner {
