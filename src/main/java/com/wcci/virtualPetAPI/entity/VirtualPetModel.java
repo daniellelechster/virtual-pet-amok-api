@@ -16,6 +16,7 @@ public class VirtualPetModel {
     private String name;
     private int hunger;
     private int thirst;
+    private int boredom;
     
 
 
@@ -24,11 +25,12 @@ public class VirtualPetModel {
 
     }
 
-    public VirtualPetModel(String description, String name, int hunger, int thirst) {
+    public VirtualPetModel(String description, String name, int hunger, int thirst, int boredom) {
         this.description = description;
         this.name = name;
         this.hunger = hunger;
         this.thirst = thirst;
+        this.boredom = boredom;
     }
 
 
@@ -73,6 +75,15 @@ public class VirtualPetModel {
         this.thirst = thirst;
     }
 
-
+    public int getBoredom() {
+        return boredom;
+    }
+    
+    public void setBoredom(int boredom) {
+        this.boredom = boredom;
+    }
 }
+
+
+
 
