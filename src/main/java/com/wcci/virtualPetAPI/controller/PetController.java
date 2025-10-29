@@ -46,7 +46,7 @@ public class PetController {
     
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteVirtualPet(@PathVariable() Long id) {
-        virtualPetService.deletePet(id);
+        virtualPetService.deleteVirtualPet(id);
         return ResponseEntity.noContent().build();
     }  
 
