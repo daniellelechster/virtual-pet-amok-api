@@ -23,39 +23,32 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("/api/pets")  //("/api/books")
 public class PetController {
     @Autowired
-    PetService petService;
+    VirtualPetService petService;
     @Id
 
     //retrieve pets
     @GetMapping
-    public List<Pet> getAllPets() {
-        return petRepository.findAll();
+    public List<VirtualPet> getAllVirtualPets() {
+        return virtualPetRepository.findAll();
     }
 
     //retrieve by id
     @GetMapping("/{id}")
-    public List<Pet> findAllPets() {
-        return this.petService.getAllPets();
+    public List<VirtualPet> findAllVirtualPets() {
+        return this.virtualPetService.getAllVirtualPets();
     }
 
     //add pet
     @PostMapping("/new")
-    public addPet createPet(@RequestBody Pet newPet) {
-        return petRepository.save(newPet);
+    public addVirtualPet createVirtualPet(@RequestBody VirtualPet newVirtualPet) {
+        return virtualPetRepository.save(newVirtualPet);
     }
     
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePet(@PathVariable() Long id) {
-        petService.deletePet(id);
+    public ResponseEntity<Void> deleteVirtualPet(@PathVariable() Long id) {
+        virtualPetService.deletePet(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @PutMapping("path/{id}")
-    public String putMethodName(@PathVariable String id, @RequestBody String entity) {
-        //TODO: process PUT request
-        
-        return entity;
-    }
+    }  
 
 
 }
