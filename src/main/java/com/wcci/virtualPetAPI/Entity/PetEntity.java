@@ -1,4 +1,4 @@
-package main.java.com.wcci.virtualPetAPI.entity;
+package main.java.com.wcci.virtualPetAPI.Entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 
 
 @Entity
-public class VirtualPetModel {
+public class PetEntity {
     
     @Id
     @GeneratedValue
@@ -21,11 +21,11 @@ public class VirtualPetModel {
 
 
 
-    public VirtualPetModel() {
+    public PetEntity() {
 
     }
 
-    public VirtualPetModel(String description, String name, int hunger, int thirst, int boredom) {
+    public PetEntity(String description, String name, int hunger, int thirst, int boredom) {
         this.description = description;
         this.name = name;
         this.hunger = hunger;
