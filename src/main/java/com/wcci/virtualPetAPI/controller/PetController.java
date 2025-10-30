@@ -26,8 +26,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("/api/pets")  //("/api/books")
 public class PetController {
     @Autowired
-    PetService petService;
-    @Id
+    PetService petService;    
 
     //retrieve pets
     @GetMapping
