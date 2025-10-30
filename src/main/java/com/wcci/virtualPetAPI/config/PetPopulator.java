@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import com.wcci.virtualPetAPI.repository.PetRepository;
-import com.wcci.virtualPetAPI.entity.PetEntity;
+import com.wcci.virtualPetAPI.entity.VirtualPet;
 
 
 
@@ -24,22 +24,22 @@ public class PetPopulator implements CommandLineRunner {
 
     @Override 
     public void run(String...args) {
-        PetEntity petEntity1 = new PetEntity();
-        petEntity1.setName("Tina");
+        VirtualPet virtualPet1 = new VirtualPet();
+        virtualPet1.setName("Tina");
 
-        PetEntity petEntity2 = new PetEntity();
-        petEntity2.setName("Aria");
+        VirtualPet virtualPet2 = new VirtualPet();
+        virtualPet2.setName("Aria");
 
-        PetEntity petEntity3 = new PetEntity();
-        petEntity3.setName("Falkor");
+        VirtualPet virtualPet3 = new VirtualPet();
+        virtualPet3.setName("Falkor");
 
-        PetEntity petEntity4 = new PetEntity();
-        petEntity4.setName("Luna");
+        VirtualPet virtualPet4 = new VirtualPet();
+        virtualPet4.setName("Luna");
 
-        PetEntity petEntity5 = new PetEntity();
-        petEntity5.setName("Pookie");
+        VirtualPet virtualPet5 = new VirtualPet();
+        virtualPet5.setName("Pookie");
 
-        PetRepository.saveAll(Set.of(petEntity1, petEntity2, petEntity3, petEntity4, petEntity5));
+        PetRepository.saveAll(Set.of(virtualPet1, virtualPet2, virtualPet3, virtualPet4, virtualPet5));
 
     }
 }
