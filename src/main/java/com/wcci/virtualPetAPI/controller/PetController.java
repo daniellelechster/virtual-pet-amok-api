@@ -3,10 +3,15 @@ package com.wcci.virtualPetAPI.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.wcci.virtualPetAPI.entity.PetEntity;
+import com.wcci.virtualPetAPI.service.PetService;
+import com.wcci.virtualPetAPI.repository.PetRepository;
 
 import jakarta.persistence.Id;
 
@@ -17,38 +22,35 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PutMapping;
 
-
-
 @RestController
 @RequestMapping("/api/pets")  //("/api/books")
 public class PetController {
     @Autowired
-    VirtualPetService petService;
+    PetService petService;
     @Id
 
     //retrieve pets
     @GetMapping
-    public List<VirtualPet> getAllVirtualPets() {
-        return virtualPetRepository.findAll();
+    public ResponseEntity<List<PetEntity>> getAllPetEntities() {
+        return ResponseEntity.ok(petService.getAllPetEntities());
     }
 
     //retrieve by id
     @GetMapping("/{id}")
-    public List<VirtualPet> findAllVirtualPets() {
-        return this.virtualPetService.getAllVirtualPets();
+    public ResponseEntity<PetEntity> getPetEntityById(@PathVariable Long id) {
+        ResponseEntity.ok(petService.getPetEntityById(id));
     }
 
     //add pet
     @PostMapping("/new")
-    public addVirtualPet createVirtualPet(@RequestBody VirtualPet newVirtualPet) {
-        return virtualPetRepository.save(newVirtualPet);
+    public ResponseEntity<PetEntity> createPetEntity(@RequestBody PetEntity newPetEntity) {
+        PetEntity createdPetEntity = petService.createPetEntity(petEntity);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdPetEntity);
     }
-    
+
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteVirtualPet(@PathVariable() Long id) {
-        virtualPetService.deleteVirtualPet(id);
+    public ResponseEntity<Void> deletePetEntity(@PathVariable Long id) {
+        PetService.deletePetEntity(id);
         return ResponseEntity.noContent().build();
     }  
-
-
 }
