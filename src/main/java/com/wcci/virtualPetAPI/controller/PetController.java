@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.wcci.virtualPetAPI.entity.PetEntity;
+import com.wcci.virtualPetAPI.entity.VirtualPet;
 import com.wcci.virtualPetAPI.service.PetService;
 import com.wcci.virtualPetAPI.repository.PetRepository;
 
@@ -30,26 +30,26 @@ public class PetController {
 
     //retrieve pets
     @GetMapping
-    public ResponseEntity<List<PetEntity>> getAllPetEntities() {
-        return ResponseEntity.ok(petService.getAllPetEntities());
+    public ResponseEntity<List<VirtualPet>> getAllVirtualPets() {
+        return ResponseEntity.ok(petService.getAllVirtualPets());
     }
 
     //retrieve by id
     @GetMapping("/{id}")
-    public ResponseEntity<PetEntity> getPetEntityById(@PathVariable Long id) {
-        ResponseEntity.ok(petService.getPetEntityById(id));
+    public ResponseEntity<VirtualPet> getVirtualPetById(@PathVariable Long id) {
+        ResponseEntity.ok(petService.getVirtualPetById(id));
     }
 
     //add pet
     @PostMapping("/new")
-    public ResponseEntity<PetEntity> createPetEntity(@RequestBody PetEntity newPetEntity) {
-        PetEntity createdPetEntity = petService.createPetEntity(petEntity);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdPetEntity);
+    public ResponseEntity<VirtualPet> createVirtualPet(@RequestBody VirtualPet newVirtualPet) {
+        VirtualPet createdVirtualPet = petService.createVirtualPet(virtualPet);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdVirtualPet);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePetEntity(@PathVariable Long id) {
-        PetService.deletePetEntity(id);
+    public ResponseEntity<Void> deleteVirtualPet(@PathVariable Long id) {
+        PetService.deleteVirtualPet(id);
         return ResponseEntity.noContent().build();
     }  
 }
