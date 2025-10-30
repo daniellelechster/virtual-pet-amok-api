@@ -11,5 +11,4 @@ public class VirtualPetApiApplication {
 
 		System.out.println("Hello world");
 	}
-
 }
