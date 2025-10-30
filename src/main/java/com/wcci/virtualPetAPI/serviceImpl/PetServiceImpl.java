@@ -15,29 +15,29 @@ public class PetServiceImpl implements PetService {
     private PetRepository petRepository;
 
     @Override
-    public PetEntity createPetEntity(PetEntity petEntity) {
-        return PetRepository.save(petEntity);
+    public VirtualPet createVirtualPet(VirtualPet virtualPet) {
+        return PetRepository.save(virtualPet);
     }
 
     @Override
-    public List<PetEntity> getAllPetEntities() {
+    public List<VirtualPet> getAllPetEntities() {
         return petRepository.findAll();
     }
 
     @Override
-    public PetEntity getPetEntityById(Long id) {
-        return petRepository.getPetEntityById(id).orElseThrow(() -> new RuntimeException("PetEntity not found with id: " + id));
+    public VirtualPet getVirtualPetById(Long id) {
+        return petRepository.getVirtualPetById(id).orElseThrow(() -> new RuntimeException("VirtualPet not found with id: " + id));
     }
 
     @Transactional
-    public void deletePetEntity(Long id) {
-        PetEntity dbPetEntity = getPetEntityById(id);
+    public void deleteVirtualPet(Long id) {
+        VirtualPet dbVirtualPet = getVirtualPetById(id);
 
-        for (PetEntity petEntity : dbPetEntity.getPetEntities()) {
-            petEntity.getPetEntities().remove(dbPetEntity);
+        for (VirtualPet virtualPet : dbVirtualPet.getPetEntities()) {
+            virtualPet.getPetEntities().remove(dbVirtualPet);
         }
 
-        dbPetEntity.getPetEntities().clear();
-        petRepository.delete(dbPetEntity);
+        dbVirtualPet.getPetEntities().clear();
+        petRepository.delete(dbVirtualPet);
     }
 }
