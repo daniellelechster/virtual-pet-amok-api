@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import com.wcci.virtualPetAPI.repository.PetRepository;
-import com.wcci.virtualPetAPI.entity.VirtualPet;
+import com.wcci.virtualPetAPI.Entity.VirtualPet;
 
 
 

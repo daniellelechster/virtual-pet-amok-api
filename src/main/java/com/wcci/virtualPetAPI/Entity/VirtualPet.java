@@ -1,8 +1,10 @@
-package main.java.com.wcci.virtualPetAPI.Entity;
+package com.wcci.virtualPetAPI.Entity;
+
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+
 
 
 @Entity

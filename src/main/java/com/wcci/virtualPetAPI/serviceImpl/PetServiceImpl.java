@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import com.wcci.virtualPetAPI.Entity.VirtualPet;
 import com.wcci.virtualPetAPI.repository.PetRepository;
+import com.wcci.virtualPetAPI.service.PetService;
 
 import jakarta.transaction.Transactional;
 
@@ -16,7 +18,7 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public VirtualPet createVirtualPet(VirtualPet virtualPet) {
-        return PetRepository.save(virtualPet);
+        return petRepository.save(virtualPet);
     }
 
     @Override
@@ -26,18 +28,14 @@ public class PetServiceImpl implements PetService {
 
     @Override
     public VirtualPet getVirtualPetById(Long id) {
-        return petRepository.getVirtualPetById(id).orElseThrow(() -> new RuntimeException("VirtualPet not found with id: " + id));
+        return petRepository.findById(id).orElseThrow(() -> new RuntimeException("VirtualPet not found with id: " + id));
     }
 
     @Transactional
     public void deleteVirtualPet(Long id) {
         VirtualPet dbVirtualPet = getVirtualPetById(id);
 
-        for (VirtualPet virtualPet : dbVirtualPet.getVirtualPets()) {
-            virtualPet.getVirtualPets().remove(dbVirtualPet);
-        }
-
-        dbVirtualPet.getVirtualPets().clear();
+        
         petRepository.delete(dbVirtualPet);
     }
 }
