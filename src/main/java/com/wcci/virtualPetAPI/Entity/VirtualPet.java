@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 
 
 @Entity
-public class PetEntity {
+public class VirtualPet {
     
     @Id
     @GeneratedValue
@@ -21,11 +21,11 @@ public class PetEntity {
 
 
 
-    public PetEntity() {
+    public VirtualPet() {
 
     }
 
-    public PetEntity(String description, String name, int hunger, int thirst, int boredom) {
+    public VirtualPet(String description, String name, int hunger, int thirst, int boredom) {
         this.description = description;
         this.name = name;
         this.hunger = hunger;
