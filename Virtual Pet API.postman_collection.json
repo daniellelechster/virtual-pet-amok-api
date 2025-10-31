@@ -14,7 +14,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \r\n}",
+					"raw": "{\r\n    \"description\" : \"a parrot\",\r\n    \"name\" : \"Polly\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"

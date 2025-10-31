@@ -3,6 +3,7 @@ package com.wcci.virtualPetAPI.serviceImpl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.wcci.virtualPetAPI.Entity.VirtualPet;
 import com.wcci.virtualPetAPI.repository.PetRepository;
@@ -10,7 +11,7 @@ import com.wcci.virtualPetAPI.service.PetService;
 
 import jakarta.transaction.Transactional;
 
-
+@Service
 public class PetServiceImpl implements PetService {
 
     @Autowired
