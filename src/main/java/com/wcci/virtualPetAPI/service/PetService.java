@@ -2,7 +2,7 @@ package com.wcci.virtualPetAPI.service;
 
 import java.util.List;
 
-import com.wcci.virtualPetAPI.entity.VirtualPet;
+import com.wcci.virtualPetAPI.Entity.VirtualPet;
 
 public interface PetService {
     VirtualPet createVirtualPet(VirtualPet virtualPet);
