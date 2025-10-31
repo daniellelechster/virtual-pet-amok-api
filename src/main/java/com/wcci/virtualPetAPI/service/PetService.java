@@ -7,7 +7,7 @@ import com.wcci.virtualPetAPI.entity.VirtualPet;
 public interface PetService {
     VirtualPet createVirtualPet(VirtualPet virtualPet);
 
-    List<VirtualPet> getAllPetEntities();
+    List<VirtualPet> getAllVirtualPets();
 
     VirtualPet getVirtualPetById(Long id);
 

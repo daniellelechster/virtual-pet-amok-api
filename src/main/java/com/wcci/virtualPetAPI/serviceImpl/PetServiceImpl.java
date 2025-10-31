@@ -20,7 +20,7 @@ public class PetServiceImpl implements PetService {
     }
 
     @Override
-    public List<VirtualPet> getAllPetEntities() {
+    public List<VirtualPet> getAllVirtualPets() {
         return petRepository.findAll();
     }
 
@@ -33,11 +33,11 @@ public class PetServiceImpl implements PetService {
     public void deleteVirtualPet(Long id) {
         VirtualPet dbVirtualPet = getVirtualPetById(id);
 
-        for (VirtualPet virtualPet : dbVirtualPet.getPetEntities()) {
-            virtualPet.getPetEntities().remove(dbVirtualPet);
+        for (VirtualPet virtualPet : dbVirtualPet.getVirtualPets()) {
+            virtualPet.getVirtualPets().remove(dbVirtualPet);
         }
 
-        dbVirtualPet.getPetEntities().clear();
+        dbVirtualPet.getVirtualPets().clear();
         petRepository.delete(dbVirtualPet);
     }
 }
