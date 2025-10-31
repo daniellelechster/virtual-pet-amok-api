@@ -26,7 +26,7 @@ public class PetController {
     PetService petService;    
 
     //retrieve pets
-    @GetMapping
+    @GetMapping()
     public ResponseEntity<List<VirtualPet>> getAllVirtualPets() {
         return ResponseEntity.ok(petService.getAllVirtualPets());
     }
