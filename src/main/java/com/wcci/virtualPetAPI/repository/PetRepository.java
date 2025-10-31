@@ -1,8 +1,8 @@
 package com.wcci.virtualPetAPI.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import com.wcci.virtualPetAPI.entity.PetEntity;
+import com.wcci.virtualPetAPI.entity.VirtualPet;
 
-public interface PetRepository extends JpaRepository<PetEntity, Long> {
+public interface PetRepository extends JpaRepository<VirtualPet, Long> {
 
 }
