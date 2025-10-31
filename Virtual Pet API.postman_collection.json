@@ -63,7 +63,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:8080/api/pets/6",
+					"raw": "http://localhost:8080/api/pets/1",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -72,7 +72,7 @@
 					"path": [
 						"api",
 						"pets",
-						"6"
+						"1"
 					]
 				}
 			},

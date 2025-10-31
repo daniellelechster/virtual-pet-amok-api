@@ -33,7 +33,7 @@ public class PetController {
 
     //retrieve by id
     @GetMapping("/{id}")
-    public ResponseEntity<VirtualPet> getVirtualPetById(@PathVariable Long id) {
+    public ResponseEntity<VirtualPet> getVirtualPetById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(petService.getVirtualPetById(id));
     }
 
@@ -45,7 +45,7 @@ public class PetController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteVirtualPet(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteVirtualPet(@PathVariable("id") Long id) {
         petService.deleteVirtualPet(id);
         return ResponseEntity.noContent().build();
     }  
