@@ -2,15 +2,15 @@ package com.wcci.virtualPetAPI.service;
 
 import java.util.List;
 
-import com.wcci.virtualPetAPI.entity.PetEntity;
+import com.wcci.virtualPetAPI.entity.VirtualPet;
 
 public interface PetService {
-    PetEntity createPetEntity(PetEntity petEntity);
+    VirtualPet createVirtualPet(VirtualPet virtualPet);
 
-    List<PetEntity> getAllPetEntities();
+    List<VirtualPet> getAllVirtualPets();
 
-    PetEntity getPetEntityById(Long id);
+    VirtualPet getVirtualPetById(Long id);
 
-    void deletePetEntity(Long id);
+    void deleteVirtualPet(Long id);
 
 }
