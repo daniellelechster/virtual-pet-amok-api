@@ -79,6 +79,27 @@
 			"response": []
 		},
 		{
+			"name": "Get Pet By Id (Error message)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/pets/439",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"pets",
+						"439"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Remove A Pet",
 			"request": {
 				"method": "DELETE",
